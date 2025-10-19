@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML图片展示方法指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .methods, .customizer {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        h2 {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+            color: #444;
+        }
+        
+        h3 {
+            margin: 15px 0 10px;
+            color: #2c3e50;
+        }
+        
+        .method-item {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #f9f9f9;
+            transition: transform 0.3s ease;
+        }
+        
+        .method-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .method-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .method-desc {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .method-code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+        
+        .example-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .control-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #2980b9;
+        }
+        
+        .image-preview {
+            width: 100%;
+            max-width: 400px;
+            height: 200px;
+            border: 2px dashed #ccc;
+            border-radius: 5px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .image-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .preview {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .code-output {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        
+        .tip {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .gallery-item {
+            border-radius: 5px;
+            overflow: hidden;
+            height: 120px;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .image-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HTML图片展示方法指南</h1>
+            <p class="subtitle">学习如何在HTML中展示图片的各种方法</p>
+        </header>
+        
+        <div class="content">
+            <section class="methods">
+                <h2>图片展示方法</h2>
+                
+                <div class="method-item">
+                    <h3 class="method-title">1. 基本图片标签</h3>
+                    <p class="method-desc">使用img标签展示图片，需要指定src和alt属性</p>
+                    <div class="method-code">
+                        &lt;img src="图片路径" alt="图片描述"&gt;
+                    </div>
+                    <img src="https://via.placeholder.com/400x200?text=示例图片" alt="示例图片" class="example-image">
+                </div>
+                
+                <div class="method-item">
+                    <h3 class="method-title">2. 设置图片尺寸</h3>
+                    <p class="method-desc">使用width和height属性或CSS设置图片尺寸</p>
+                    <div class="method-code">
+                        &lt;img src="图片路径" alt="图片描述" width="300" height="200"&gt;<br>
+                        &lt;img src="图片路径" alt="图片描述" style="width: 300px; height: auto;"&gt;
+                    </div>
+                    <img src="https://via.placeholder.com/600x400?text=尺寸控制" alt="尺寸控制示例" class="example-image" style="width: 300px; height: auto;">
+                </div>
+                
+                <div class="method-item">
+                    <h3 class="method-title">3. 响应式图片</h3>
+                    <p class="method-desc">使用CSS使图片适应不同屏幕尺寸</p>
+                    <div class="method-code">
+                        &lt;img src="图片路径" alt="图片描述" style="max-width: 100%; height: auto;"&gt;
+                    </div>
+                    <img src="https://via.placeholder.com/800x400?text=响应式图片" alt="响应式图片示例" class="example-image" style="max-width: 100%; height: auto;">
+                </div>
+                
+                <div class="method-item">
+                    <h3 class="method-title">4. 图片链接</h3>
+                    <p class="method-desc">将图片包裹在a标签中，创建可点击的图片链接</p>
+                    <div class="method-code">
+                        &lt;a href="目标网址"&gt;<br>
+                        &nbsp;&nbsp;&lt;img src="图片路径" alt="图片描述"&gt;<br>
+                        &lt;/a&gt;
+                    </div>
+                    <a href="https://www.example.com" target="_blank">
+                        <img src="https://via.placeholder.com/400x150/3498db/ffffff?text=点击我" alt="可点击图片示例" class="example-image">
+                    </a>
+                </div>
+                
+                <div class="method-item">
+                    <h3 class="method-title">5. 图片标题</h3>
+                    <p class="method-desc">使用figure和figcaption为图片添加标题</p>
+                    <div class="method-code">
+                        &lt;figure&gt;<br>
+                        &nbsp;&nbsp;&lt;img src="图片路径" alt="图片描述"&gt;<br>
+                        &nbsp;&nbsp;&lt;figcaption&gt;这是图片的标题&lt;/figcaption&gt;<br>
+                        &lt;/figure&gt;
+                    </div>
+                    <figure>
+                        <img src="https://via.placeholder.com/400x200/2ecc71/ffffff?text=带标题的图片" alt="带标题图片示例" class="example-image">
+                        <figcaption style="text-align: center; font-style: italic; margin-top: 5px;">这是图片的标题</figcaption>
+                    </figure>
+                </div>
+                
+                <div class="tip">
+                    <strong>最佳实践：</strong> 始终为图片添加alt属性，这对无障碍访问和SEO非常重要。同时，使用合适的图片格式和压缩可以提升页面加载速度。
+                </div>
+            </section>
+            
+            <section class="customizer">
+                <h2>自定义图片展示</h2>
+                
+                <div class="control-group">
+                    <label for="image-url">图片URL</label>
+                    <input type="text" id="image-url" placeholder="输入图片URL" value="https://via.placeholder.com/600x400">
+                </div>
+                
+                <div class="control-group">
+                    <label for="image-alt">图片描述 (alt文本)</label>
+                    <input type="text" id="image-alt" placeholder="输入图片描述" value="自定义图片示例">
+                </div>
+                
+                <div class="control-group">
+                    <label for="image-width">宽度 (px 或 %)</label>
+                    <input type="text" id="image-width" placeholder="例如: 300px 或 100%" value="100%">
+                </div>
+                
+                <div class="control-group">
+                    <label for="image-style">图片样式</label>
+                    <select id="image-style">
+                        <option value="none">无特殊样式</option>
+                        <option value="rounded">圆角</option>
+                        <option value="border">带边框</option>
+                        <option value="shadow">带阴影</option>
+                        <option value="black-white">黑白效果</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="image-alignment">对齐方式</label>
+                    <select id="image-alignment">
+                        <option value="none">默认</option>
+                        <option value="left">左对齐</option>
+                        <option value="center">居中</option>
+                        <option value="right">右对齐</option>
+                    </select>
+                </div>
+                
+                <h3>图片预览</h3>
+                <div class="image-preview">
+                    <span>图片将在这里显示</span>
+                </div>
+                
+                <h3>示例图片库</h3>
+                <div class="image-gallery">
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/300x200/3498db/ffffff?text=图片1" alt="示例图片1" data-url="https://via.placeholder.com/300x200/3498db/ffffff?text=图片1">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/300x200/2ecc71/ffffff?text=图片2" alt="示例图片2" data-url="https://via.placeholder.com/300x200/2ecc71/ffffff?text=图片2">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/300x200/e74c3c/ffffff?text=图片3" alt="示例图片3" data-url="https://via.placeholder.com/300x200/e74c3c/ffffff?text=图片3">
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <section class="preview">
+            <h2>生成的代码</h2>
+            <div class="code-output" id="code-output">
+                &lt;img src="https://via.placeholder.com/600x400" alt="自定义图片示例" style="width: 100%;"&gt;
+            </div>
+            
+            <div class="tip">
+                <strong>使用说明：</strong> 调整上面的选项，预览区域将显示效果，并生成相应的HTML代码。您可以直接复制生成的代码到您的项目中。
+            </div>
+        </section>
+        
+        <footer>
+            <p>© 2023 HTML图片展示方法指南 | 学习如何在网页中展示图片</p>
+        </footer>
+    </div>
+
+    <script>
+        // 获取DOM元素
+        const imageUrl = document.getElementById('image-url');
+        const imageAlt = document.getElementById('image-alt');
+        const imageWidth = document.getElementById('image-width');
+        const imageStyle = document.getElementById('image-style');
+        const imageAlignment = document.getElementById('image-alignment');
+        const imagePreview = document.querySelector('.image-preview');
+        const codeOutput = document.getElementById('code-output');
+        const galleryItems = document.querySelectorAll('.gallery-item img');
+        
+        // 更新图片预览和代码
+        function updatePreview() {
+            // 创建图片元素
+            const img = document.createElement('img');
+            img.src = imageUrl.value;
+            img.alt = imageAlt.value;
+            
+            // 应用宽度
+            if (imageWidth.value) {
+                img.style.width = imageWidth.value;
+            }
+            
+            // 应用样式
+            img.classList.remove('rounded', 'bordered', 'shadowed', 'black-white');
+            switch(imageStyle.value) {
+                case 'rounded':
+                    img.classList.add('rounded');
+                    img.style.borderRadius = '10px';
+                    break;
+                case 'border':
+                    img.classList.add('bordered');
+                    img.style.border = '3px solid #3498db';
+                    break;
+                case 'shadow':
+                    img.classList.add('shadowed');
+                    img.style.boxShadow = '0 4px 8px rgba(0,0,0,0.2)';
+                    break;
+                case 'black-white':
+                    img.classList.add('black-white');
+                    img.style.filter = 'grayscale(100%)';
+                    break;
+                default:
+                    img.style.borderRadius = '';
+                    img.style.border = '';
+                    img.style.boxShadow = '';
+                    img.style.filter = '';
+            }
+            
+            // 应用对齐方式
+            imagePreview.style.textAlign = imageAlignment.value;
+            
+            // 更新预览
+            imagePreview.innerHTML = '';
+            imagePreview.appendChild(img);
+            
+            // 更新代码输出
+            let styleAttr = '';
+            if (imageWidth.value) {
+                styleAttr += `width: ${imageWidth.value}; `;
+            }
+            
+            if (imageStyle.value === 'rounded') {
+                styleAttr += 'border-radius: 10px;';
+            } else if (imageStyle.value === 'border') {
+                styleAttr += 'border: 3px solid #3498db;';
+            } else if (imageStyle.value === 'shadow') {
+                styleAttr += 'box-shadow: 0 4px 8px rgba(0,0,0,0.2);';
+            } else if (imageStyle.value === 'black-white') {
+                styleAttr += 'filter: grayscale(100%);';
+            }
+            
+            let code = `<img src="${imageUrl.value}" alt="${imageAlt.value}"`;
+            if (styleAttr) {
+                code += ` style="${styleAttr.trim()}"`;
+            }
+            code += '>';
+            
+            codeOutput.textContent = code;
+        }
+        
+        // 为图库图片添加点击事件
+        galleryItems.forEach(item => {
+            item.addEventListener('click', function() {
+                imageUrl.value = this.getAttribute('data-url');
+                updatePreview();
+            });
+        });
+        
+        // 添加事件监听器
+        imageUrl.addEventListener('input', updatePreview);
+        imageAlt.addEventListener('input', updatePreview);
+        imageWidth.addEventListener('input', updatePreview);
+        imageStyle.addEventListener('change', updatePreview);
+        imageAlignment.addEventListener('change', updatePreview);
+        
+        // 初始化预览
+        updatePreview();
+    </script>
+</body>
+</html>
